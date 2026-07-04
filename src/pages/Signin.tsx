@@ -29,7 +29,7 @@ const Signin: React.FC = () => {
         console.log("Sign-in response:", data);
         // Update user in context
         setUser(data.user); 
-        // Redirect to admin page
+        // Redirect to chat page
         navigate("/chat");
       })
       .catch((error) => {

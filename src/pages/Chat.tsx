@@ -3,6 +3,10 @@ import { socket } from "./socket";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import Signout from "../components/Signout";
+import { BsChatDotsFill } from "react-icons/bs";
+import { IoSearchSharp } from "react-icons/io5";
+import { FaPlus } from "react-icons/fa6";
+import { BsEmojiLaughing } from "react-icons/bs";
 
 interface User {
   _id: string;
@@ -189,9 +193,27 @@ export default function Chat() {
           ))}
 
         </div>
+
+        <div className="p-4 border-t border-gray-200">
+          <div className="flex items-center gap-3">            
+            <Signout />
+          </div>
+        </div>
       </div>
 
+      {/* ── Chat Welcome Screen ── */}
+      { !selectedUser && (
+      <div className="flex flex-col flex-1 min-w-0 items-center justify-center text-center">
+        <BsChatDotsFill className="text-7xl text-blue-500 mb-4" />
+        <h3 className="text-xl font-semibold">Welcome to Chat</h3>
+        <p className="text-gray-500 mt-1">
+          Select a user to start chatting
+        </p>
+      </div>
+      )}
+
       {/* ── Chat Section ── */}
+      { selectedUser && (
       <div className="flex flex-col flex-1 min-w-0">
 
         {/* Header */}
@@ -205,8 +227,8 @@ export default function Chat() {
               <div className="font-medium text-sm">{selectedUser?.name}</div>
             </div>
           </div>
-          <div className="flex gap-5 text-gray-500 text-lg cursor-pointer">
-            <Signout />
+          <div className="flex gap-5 text-gray-800 text-lg cursor-pointer items-center justify-center text-center">
+            <span title="Search Messages"><IoSearchSharp /></span>
             <span title="More options">⋮</span>
           </div>
         </div>
@@ -250,9 +272,9 @@ export default function Chat() {
         </div>
 
         {/* Input bar */}
-        <div className="px-3 py-2 bg-gray-100 flex items-center gap-2 border-t border-gray-200">
-          <button className="text-gray-500 text-xl" title="Emoji">🙂</button>
-          <button className="text-gray-500 text-xl" title="Attach">📎</button>
+        <div className="px-3 py-2 bg-gray-100 flex items-center gap-3 border-t border-gray-200">
+          <button className="text-gray-500 text-xl cursor-pointer" title="Attach"><FaPlus /></button>
+          <button className="text-gray-500 text-xl cursor-pointer" title="Emoji"><BsEmojiLaughing /></button>
           <input
             value={text}
             onChange={e => setText(e.target.value)}
@@ -260,17 +282,17 @@ export default function Chat() {
             placeholder="Type a message"
             className="flex-1 px-4 py-2 bg-white rounded-full text-sm outline-none"
           />
-          <button className="text-gray-500 text-xl" title="Voice note">🎤</button>
           <button
             onClick={sendMessage}
             disabled={!text.trim()}
-            className="bg-green-500 hover:bg-green-600 disabled:bg-gray-300 text-white w-9 h-9 rounded-full flex items-center justify-center text-sm transition-colors"
+            className="cursor-pointer bg-green-500 hover:bg-green-600 disabled:bg-gray-300 text-white w-9 h-9 rounded-full flex items-center justify-center text-sm transition-colors"
           >
             ➤
           </button>
         </div>
 
       </div>
+      )}
     </div>
   );
 }
